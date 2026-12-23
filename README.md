@@ -1,6 +1,6 @@
-# Vanilla Backport（Minecraft 1.17.1 / Fabric / Java 16 字节码）
+# Vanilla Backport（Minecraft 1.17.1 / Fabric ）
 
-面向 1.17.1 生电/红石服的高版本方块移植 Mod。第一期新增两个方块：
+面向 1.17.1 的高版本方块移植 Mod。目前新增两个方块：
 
 | ID | 方块 | 服务器内部 | 非 Mod 客户端伪装 |
 | --- | --- | --- | --- |
