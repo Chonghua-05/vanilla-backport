@@ -1,0 +1,20 @@
+{
+  "schemaVersion": 1,
+  "id": "vanilla_backport",
+  "version": "${version}",
+  "name": "Vanilla Backport",
+  "description": "Backports modern redstone/technical blocks (mud, copper bulb) to 1.17.1. Works server-side only with vanilla-compatible disguises; optional client mod and resource pack add real models.",
+  "authors": [],
+  "license": "MIT",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.vanillabackport.VanillaBackport"],
+    "client": ["net.vanillabackport.client.VanillaBackportClient"]
+  },
+  "mixins": ["vanilla_backport.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.14.25",
+    "minecraft": "1.17.1",
+    "java": ">=16"
+  }
+}

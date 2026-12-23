@@ -1,0 +1,39 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "net.vanillabackport.mixin",
+  "compatibilityLevel": "JAVA_16",
+  "mixins": [
+    "BlockEntityUpdateS2CPacketMixin",
+    "BlockEventS2CPacketMixin",
+    "BlockStateParticleEffectMixin",
+    "BlockUpdateS2CPacketMixin",
+    "ChunkDataS2CPacketAccessor",
+    "ChunkDeltaUpdateS2CPacketMixin",
+    "ClientConnectionMixin",
+    "CooldownUpdateS2CPacketMixin",
+    "DecoderHandlerMixin",
+    "ItemStackMixin",
+    "PacketByteBufMixin",
+    "PacketEncoderMixin",
+    "PlayerActionResponseS2CPacketMixin",
+    "PointedDripstoneBlockInvoker",
+    "PointedDripstoneBlockMixin",
+    "ResourcePackManagerMixin",
+    "ServerLoginNetworkHandlerMixin",
+    "ServerPlayNetworkHandlerMixin",
+    "StatisticsS2CPacketMixin",
+    "SynchronizeRecipesS2CPacketMixin",
+    "SynchronizeTagsS2CPacketMixin",
+    "TagGroupSerializedMixin",
+    "ThreadedAnvilChunkStorageMixin",
+    "UnlockRecipesS2CPacketMixin",
+    "WorldEventS2CPacketMixin"
+  ],
+  "client": [
+    "ClientLoginNetworkHandlerMixin"
+  ],
+  "injectors": {
+    "defaultRequire": 1
+  }
+}
