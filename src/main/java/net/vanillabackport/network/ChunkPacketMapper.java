@@ -25,18 +25,40 @@ public final class ChunkPacketMapper {
     }
 
     public static ChunkDataS2CPacket createFallbackPacket(WorldChunk chunk) {
+        return createFallbackPacket(chunk, null);
+    }
+
+    public static ChunkDataS2CPacket createFallbackPacket(WorldChunk chunk, ChunkDataS2CPacket realPacket) {
+        boolean hasVirtualSections = false;
+        for (ChunkSection section : chunk.getSectionArray()) {
+            if (!ChunkSection.isEmpty(section) && section.hasAny(VirtualBlockMapping::isVirtual)) {
+                hasVirtualSections = true;
+                break;
+            }
+        }
+
+        if (!hasVirtualSections && realPacket != null && !hasVirtualBlockEntityData(realPacket.getBlockEntityTagList())) {
+            return realPacket;
+        }
+
         // Real packet: computes heightmaps/biomes/block entities/bitmask the vanilla way.
         ChunkDataS2CPacket packet = new ChunkDataS2CPacket(chunk);
 
         // Block entities serialized at construction time may embed custom block/item
         // references (moving piston blockState, campfire Items). Remap them as well.
+        boolean blockEntitiesChanged = false;
         java.util.List<NbtCompound> blockEntities = packet.getBlockEntityTagList();
         for (int i = 0; i < blockEntities.size(); i++) {
             NbtCompound original = blockEntities.get(i);
             NbtCompound mapped = VirtualNbtMapper.mapBlockEntityNbt(original);
             if (mapped != original) {
                 blockEntities.set(i, mapped);
+                blockEntitiesChanged = true;
             }
+        }
+
+        if (!hasVirtualSections) {
+            return !blockEntitiesChanged && realPacket != null ? realPacket : packet;
         }
 
         PacketByteBuf buffer = new PacketByteBuf(Unpooled.buffer());
@@ -57,6 +79,16 @@ public final class ChunkPacketMapper {
         } finally {
             buffer.release();
         }
+    }
+
+    private static boolean hasVirtualBlockEntityData(java.util.List<NbtCompound> blockEntities) {
+        for (int i = 0; i < blockEntities.size(); i++) {
+            NbtCompound original = blockEntities.get(i);
+            if (VirtualNbtMapper.mapBlockEntityNbt(original) != original) {
+                return true;
+            }
+        }
+        return false;
     }
 
     private static void writeMappedSection(PacketByteBuf buffer, ChunkSection original) {

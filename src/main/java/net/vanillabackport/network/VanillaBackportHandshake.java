@@ -2,8 +2,10 @@ package net.vanillabackport.network;
 
 import io.netty.channel.Channel;
 import io.netty.util.AttributeKey;
+import net.fabricmc.loader.api.FabricLoader;
 import net.minecraft.network.ClientConnection;
 import net.minecraft.util.Identifier;
+import net.vanillabackport.VanillaBackport;
 
 import java.util.concurrent.ThreadLocalRandom;
 
@@ -14,7 +16,10 @@ import java.util.concurrent.ThreadLocalRandom;
 public final class VanillaBackportHandshake {
     public static final Identifier CHANNEL = new Identifier("vanilla_backport", "handshake");
     public static final int PROTOCOL_VERSION = 1;
-    public static final String MOD_VERSION = "0.1.0";
+    public static final String MOD_VERSION = FabricLoader.getInstance()
+            .getModContainer(VanillaBackport.MOD_ID)
+            .map(container -> container.getMetadata().getVersion().getFriendlyString())
+            .orElse("0.1.0");
 
     /**
      * High-distinctiveness query id base ("VBP" + 0x01): query ids are

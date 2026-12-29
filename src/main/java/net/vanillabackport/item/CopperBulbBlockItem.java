@@ -2,9 +2,7 @@ package net.vanillabackport.item;
 
 import net.minecraft.item.BlockItem;
 import net.minecraft.item.Item;
-import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
-import net.vanillabackport.virtual.VirtualItemMapping;
 
 public class CopperBulbBlockItem extends BlockItem implements ServerVirtualItem {
     public static final int CLIENT_MODEL_DATA = 170002;
@@ -27,10 +25,5 @@ public class CopperBulbBlockItem extends BlockItem implements ServerVirtualItem 
     @Override
     public String getClientDisplayName() {
         return CLIENT_DISPLAY_NAME;
-    }
-
-    @Override
-    public ItemStack createClientStack(ItemStack serverStack) {
-        return VirtualItemMapping.toClientStack(serverStack);
     }
 }

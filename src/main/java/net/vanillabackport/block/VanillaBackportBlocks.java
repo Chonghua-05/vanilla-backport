@@ -26,6 +26,9 @@ public final class VanillaBackportBlocks {
     public static final MudBlock MUD = new MudBlock(
             AbstractBlock.Settings.of(Material.SOIL, MapColor.GRAY)
                     .strength(0.5F, 0.5F)
+                    .solidBlock((state, world, pos) -> true)
+                    .suffocates((state, world, pos) -> true)
+                    .blockVision((state, world, pos) -> true)
                     .sounds(BlockSoundGroup.ROOTED_DIRT)
     );
 

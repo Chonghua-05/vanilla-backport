@@ -93,7 +93,9 @@ public final class VirtualItemMapping {
         nbt.putInt(CUSTOM_MODEL_DATA_KEY, virtual.getClientModelData());
         nbt.putString(MARKER_KEY, Registry.ITEM.getId(sourceItem).toString());
         clientStack.setNbt(nbt);
-        clientStack.setCustomName(new LiteralText(virtual.getClientDisplayName()).setStyle(Style.EMPTY.withItalic(false)));
+        if (!serverStack.hasCustomName()) {
+            clientStack.setCustomName(new LiteralText(virtual.getClientDisplayName()).setStyle(Style.EMPTY.withItalic(false)));
+        }
         return clientStack;
     }
 

@@ -2,6 +2,7 @@ package net.vanillabackport.item;
 
 import net.minecraft.item.Item;
 import net.minecraft.item.ItemStack;
+import net.vanillabackport.virtual.VirtualItemMapping;
 
 /**
  * Implemented by items that physically exist on the server under their real
@@ -21,5 +22,7 @@ public interface ServerVirtualItem {
     /**
      * Builds the disguised stack. The real stack is never mutated.
      */
-    ItemStack createClientStack(ItemStack serverStack);
+    default ItemStack createClientStack(ItemStack serverStack) {
+        return VirtualItemMapping.toClientStack(serverStack);
+    }
 }

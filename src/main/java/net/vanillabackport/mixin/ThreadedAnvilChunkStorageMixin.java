@@ -36,12 +36,13 @@ public abstract class ThreadedAnvilChunkStorageMixin {
             method = "sendChunkDataPackets",
             at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerPlayerEntity;sendInitialChunkPackets(Lnet/minecraft/util/math/ChunkPos;Lnet/minecraft/network/Packet;Lnet/minecraft/network/Packet;)V")
     )
-    private void vanillaBackport$sendChunkPacket(ServerPlayerEntity player, ChunkPos pos, Packet<?> chunkPacket, Packet<?> lightPacket) {
+    private void vanillaBackport$sendChunkPacket(ServerPlayerEntity player, ChunkPos pos, Packet<?> chunkPacket, Packet<?> lightPacket,
+                                                 ServerPlayerEntity enclosingPlayer, Packet<?>[] packets, WorldChunk chunk) {
         Packet<?> actualChunkPacket = chunkPacket;
         if (!VanillaBackportHandshake.hasClientMod(player.networkHandler.getConnection())) {
             if (this.vanillaBackport$lastRealChunkPacket != chunkPacket || this.vanillaBackport$fallbackPacket == null) {
-                WorldChunk chunk = player.world.getChunk(pos.x, pos.z);
-                this.vanillaBackport$fallbackPacket = ChunkPacketMapper.createFallbackPacket(chunk);
+                ChunkDataS2CPacket realChunkPacket = chunkPacket instanceof ChunkDataS2CPacket ? (ChunkDataS2CPacket) chunkPacket : null;
+                this.vanillaBackport$fallbackPacket = ChunkPacketMapper.createFallbackPacket(chunk, realChunkPacket);
                 this.vanillaBackport$lastRealChunkPacket = chunkPacket;
             }
             actualChunkPacket = this.vanillaBackport$fallbackPacket;

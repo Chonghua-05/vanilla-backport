@@ -29,6 +29,10 @@ public abstract class ClientLoginNetworkHandlerMixin {
         if (!VanillaBackportHandshake.CHANNEL.equals(packet.getChannel())) {
             return;
         }
+        PacketByteBuf requestPayload = packet.getPayload();
+        if (requestPayload != null && requestPayload.refCnt() > 0) {
+            requestPayload.release();
+        }
         PacketByteBuf payload = new PacketByteBuf(Unpooled.buffer());
         payload.writeVarInt(VanillaBackportHandshake.PROTOCOL_VERSION);
         payload.writeString(VanillaBackportHandshake.MOD_VERSION, 64);
