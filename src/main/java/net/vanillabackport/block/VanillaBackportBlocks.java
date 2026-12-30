@@ -6,6 +6,8 @@ import net.minecraft.block.BlockState;
 import net.minecraft.block.Blocks;
 import net.minecraft.block.MapColor;
 import net.minecraft.block.Material;
+import net.minecraft.block.SculkSensorBlock;
+import net.minecraft.block.enums.SculkSensorPhase;
 import net.minecraft.sound.BlockSoundGroup;
 import net.minecraft.state.property.Properties;
 import net.minecraft.util.Identifier;
@@ -22,6 +24,7 @@ import net.vanillabackport.VanillaBackport;
 public final class VanillaBackportBlocks {
     public static final Identifier MUD_ID = new Identifier("minecraft", "mud");
     public static final Identifier COPPER_BULB_ID = new Identifier("minecraft", "copper_bulb");
+    public static final Identifier CALIBRATED_SCULK_SENSOR_ID = new Identifier("minecraft", "calibrated_sculk_sensor");
 
     public static final MudBlock MUD = new MudBlock(
             AbstractBlock.Settings.of(Material.SOIL, MapColor.GRAY)
@@ -40,6 +43,14 @@ public final class VanillaBackportBlocks {
                     .luminance(state -> state.get(Properties.LIT) ? 15 : 0)
     );
 
+    public static final CalibratedSculkSensorBlock CALIBRATED_SCULK_SENSOR = new CalibratedSculkSensorBlock(
+            AbstractBlock.Settings.of(Material.SCULK, MapColor.CYAN)
+                    .strength(1.5F)
+                    .sounds(BlockSoundGroup.SCULK_SENSOR)
+                    .luminance(state -> 1)
+                    .emissiveLighting((state, world, pos) -> SculkSensorBlock.getPhase(state) == SculkSensorPhase.ACTIVE)
+    );
+
     private VanillaBackportBlocks() {
     }
 
@@ -49,6 +60,7 @@ public final class VanillaBackportBlocks {
 
         registerBlock(MUD_ID, MUD);
         registerBlock(COPPER_BULB_ID, COPPER_BULB);
+        registerBlock(CALIBRATED_SCULK_SENSOR_ID, CALIBRATED_SCULK_SENSOR);
     }
 
     private static void registerBlock(Identifier id, Block block) {

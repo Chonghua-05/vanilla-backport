@@ -50,5 +50,8 @@ public final class MudConversion {
             world.playSound(null, pos, SoundEvents.ENTITY_GENERIC_SPLASH, SoundCategory.BLOCKS, 1.0F, 1.0F);
         }
         world.playSound(null, pos, SoundEvents.ITEM_BOTTLE_EMPTY, SoundCategory.BLOCKS, 1.0F, 1.0F);
+        if (!world.isClient) {
+            world.emitGameEvent(null, net.minecraft.world.event.GameEvent.FLUID_PLACE, pos);
+        }
     }
 }

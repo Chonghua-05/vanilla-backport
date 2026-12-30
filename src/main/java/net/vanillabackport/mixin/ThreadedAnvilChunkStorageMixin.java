@@ -6,12 +6,15 @@ import net.minecraft.server.network.ServerPlayerEntity;
 import net.minecraft.server.world.ThreadedAnvilChunkStorage;
 import net.minecraft.util.math.ChunkPos;
 import net.minecraft.world.chunk.WorldChunk;
+import net.vanillabackport.network.CalibratedSensorVisualTracker;
 import net.vanillabackport.network.ChunkPacketMapper;
 import net.vanillabackport.network.VanillaBackportHandshake;
 import org.spongepowered.asm.mixin.Mixin;
 import org.spongepowered.asm.mixin.Unique;
 import org.spongepowered.asm.mixin.injection.At;
+import org.spongepowered.asm.mixin.injection.Inject;
 import org.spongepowered.asm.mixin.injection.Redirect;
+import org.spongepowered.asm.mixin.injection.callback.CallbackInfo;
 
 /**
  * In 1.17.1 the ChunkDataS2CPacket bytes are built in the constructor and the
@@ -23,7 +26,11 @@ import org.spongepowered.asm.mixin.injection.Redirect;
  * (one real packet object = one send batch), so it can never leak into the
  * real packet cache and never goes stale across batches.
  *
- * <p>Uses only standard Sponge Mixin @Redirect (no MixinExtras @Local).
+ * <p>Also notifies {@link CalibratedSensorVisualTracker} when chunks are sent
+ * or unwatched so non-mod / ViaVersion clients receive and clean up lightweight
+ * amethyst visual indicators for calibrated sculk sensors.
+ *
+ * <p>Uses only standard Sponge Mixin @Redirect / @Inject (no MixinExtras @Local).
  */
 @Mixin(ThreadedAnvilChunkStorage.class)
 public abstract class ThreadedAnvilChunkStorageMixin {
@@ -48,5 +55,16 @@ public abstract class ThreadedAnvilChunkStorageMixin {
             actualChunkPacket = this.vanillaBackport$fallbackPacket;
         }
         player.sendInitialChunkPackets(pos, actualChunkPacket, lightPacket);
+        CalibratedSensorVisualTracker.onChunkSent(player, chunk);
+    }
+
+    @Inject(
+            method = "sendWatchPackets",
+            at = @At(value = "INVOKE", target = "Lnet/minecraft/server/network/ServerPlayerEntity;sendUnloadChunkPacket(Lnet/minecraft/util/math/ChunkPos;)V")
+    )
+    private void vanillaBackport$onChunkUnwatched(ServerPlayerEntity player, ChunkPos pos, Packet<?>[] packets,
+                                                  boolean withinMaxWatchDistance, boolean withinViewDistance,
+                                                  CallbackInfo ci) {
+        CalibratedSensorVisualTracker.onChunkUnwatched(player, pos);
     }
 }

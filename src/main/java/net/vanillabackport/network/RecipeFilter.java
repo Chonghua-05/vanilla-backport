@@ -25,6 +25,10 @@ public final class RecipeFilter {
         return new Identifier("minecraft", "copper_bulb");
     }
 
+    public static Identifier calibratedSculkSensorRecipeId() {
+        return new Identifier("minecraft", "calibrated_sculk_sensor");
+    }
+
     public static Set<Identifier> getHiddenRecipeIds() {
         return HIDDEN_RECIPE_IDS;
     }

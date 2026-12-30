@@ -1,0 +1,11 @@
+{
+  "parent": "minecraft:block/sculk_sensor_inactive",
+  "overrides": [
+    {
+      "predicate": {
+        "custom_model_data": 170003
+      },
+      "model": "minecraft:item/calibrated_sculk_sensor"
+    }
+  ]
+}

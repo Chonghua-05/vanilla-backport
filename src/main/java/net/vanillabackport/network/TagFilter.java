@@ -8,7 +8,9 @@ import net.minecraft.tag.TagGroup;
 import net.minecraft.util.Identifier;
 import net.minecraft.util.registry.Registry;
 import net.minecraft.util.registry.RegistryKey;
+import net.minecraft.world.event.GameEvent;
 import net.vanillabackport.mixin.TagGroupSerializedMixin;
+import net.vanillabackport.vibration.VanillaBackportGameEvents;
 import net.vanillabackport.virtual.VirtualBlockMapping;
 import net.vanillabackport.virtual.VirtualItemMapping;
 
@@ -16,9 +18,9 @@ import java.util.LinkedHashMap;
 import java.util.Map;
 
 /**
- * Strips raw ids of virtual blocks/items from serialized tag groups sent to
- * non-mod clients. Works on a copy; the original packet data is untouched, so
- * mod clients still receive complete tag contents.
+ * Strips raw ids of virtual blocks/items/game events from serialized tag groups
+ * sent to non-mod clients. Works on a copy; the original packet data is
+ * untouched, so mod clients still receive complete tag contents.
  */
 public final class TagFilter {
     private TagFilter() {
@@ -39,6 +41,11 @@ public final class TagFilter {
                 result.put(key, filterSerialized(serialized, rawId -> {
                     Item item = Registry.ITEM.get(rawId);
                     return item != null && VirtualItemMapping.isVirtual(item);
+                }));
+            } else if (key == Registry.GAME_EVENT_KEY) {
+                result.put(key, filterSerialized(serialized, rawId -> {
+                    GameEvent event = Registry.GAME_EVENT.get(rawId);
+                    return VanillaBackportGameEvents.isVirtual(event);
                 }));
             } else {
                 result.put(key, serialized);
